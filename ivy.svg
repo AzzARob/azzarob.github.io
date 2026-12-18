@@ -1,0 +1,7 @@
+<svg viewBox="0 0 72 90" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#536556" stroke-width="2.2"><path d="M30 7Q1 7 17 42T18 81M23 8Q50 16 42 53"/></g>
+<g fill="#709680" stroke="#476258" stroke-width="1.5">
+<path id="leaf" d="M14 22Q-2 22 2 42Q20 38 14 22Z"/>
+<use href="#leaf" x="7" y="21"/><use href="#leaf" x="32" y="-5"/><use href="#leaf" x="19" y="-19"/>
+<path d="M41 35Q61 33 56 55Q40 52 41 35ZM18 36Q16 19 32 24Q33 37 18 36ZM20 59Q41 59 34 78Q18 76 20 59Z" fill="#90b590"/>
+</g></svg>
