@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrating SAP BusinessObjects Reports To Power BI | Aaron Robson</title>
+<meta name="description" content="How I check SQL, filters and measures when moving SAP BusinessObjects reports to Power BI. Explore why three order lines can mean two orders.">
+<link rel="canonical" href="https://azzarob.github.io/businessobjects-to-power-bi/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaron Robson">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://azzarob.github.io/businessobjects-to-power-bi/">
+<meta property="og:title" content="Migrating SAP BusinessObjects Reports To Power BI | Aaron Robson">
+<meta property="og:description" content="How I check SQL, filters and measures when moving SAP BusinessObjects reports to Power BI. Explore why three order lines can mean two orders.">
+<meta property="og:image" content="https://azzarob.github.io/share/businessobjects-to-power-bi.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SAP BusinessObjects To Power BI · Aaron Robson">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Migrating SAP BusinessObjects Reports To Power BI | Aaron Robson">
+<meta name="twitter:description" content="How I check SQL, filters and measures when moving SAP BusinessObjects reports to Power BI. Explore why three order lines can mean two orders.">
+<meta name="twitter:image" content="https://azzarob.github.io/share/businessobjects-to-power-bi.png">
+<meta name="twitter:image:alt" content="SAP BusinessObjects To Power BI · Aaron Robson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://azzarob.github.io/#aaron",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "jobTitle": "Business Intelligence Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Newcastle City Council"
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Business intelligence",
+        "Microsoft Fabric",
+        "Power BI",
+        "Oracle SQL",
+        "Game development",
+        "C++"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://azzarob.github.io/#website",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://azzarob.github.io/businessobjects-to-power-bi/#webpage",
+      "url": "https://azzarob.github.io/businessobjects-to-power-bi/",
+      "name": "Migrating SAP BusinessObjects Reports To Power BI | Aaron Robson",
+      "description": "How I check SQL, filters and measures when moving SAP BusinessObjects reports to Power BI. Explore why three order lines can mean two orders.",
+      "inLanguage": "en-GB",
+      "image": "https://azzarob.github.io/share/businessobjects-to-power-bi.png",
+      "isPartOf": {
+        "@id": "https://azzarob.github.io/#website"
+      },
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      },
+      "breadcrumb": {
+        "@id": "https://azzarob.github.io/businessobjects-to-power-bi/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://azzarob.github.io/businessobjects-to-power-bi/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://azzarob.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SAP BusinessObjects To Power BI",
+          "item": "https://azzarob.github.io/businessobjects-to-power-bi/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/project.css">
+<script defer src="/examples.js"></script>
+<link rel="stylesheet" href="/visits.css"><script src="/visits.js" defer></script>
+</head>
+<body class="data" id="businessobjects-to-power-bi">
+<header><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="#65958b" d="M0 34 18 4 34 34Z"/><path fill="#a6cfc0" d="M0 34 18 4 15 26Z"/><path fill="#f8d7af" d="M18 4 25 17 18 13 12 14Z"/><path fill="#8c9db3" d="M14 34 33 12 48 34Z"/><path fill="#c0cbe0" d="M14 34 33 12 31 28Z"/></svg>Aaron Robson</a>
+<nav aria-label="Portfolio"><a href="/#projects">← Data Projects</a><a href="/Aaron-Robson-CV.pdf" download>Download CV</a></nav>
+</div></header>
+<main>
+<article>
+<div class="intro"><div class="wrap split">
+<div class="heading"><nav class="path" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true"> / </span>Data Engineering</nav>
+<h1>SAP BusinessObjects To Power BI</h1>
+<p>Two tabs can both say “Orders” and still count different things. I start a migration by working out what one row means on each tab.</p>
+<ul class="tags"><li>SAP BusinessObjects</li><li>Power BI</li><li>Oracle SQL</li></ul>
+</div>
+<div class="panel"><div class="panelTitle"><b>Sales report</b><small>Sample data</small></div><div class="toggle" role="group" aria-label="Count by"><button type="button" aria-pressed="true">Orders</button><button type="button" aria-pressed="false">Order lines</button></div><table><thead><tr><th scope="col">Order ID</th><th scope="col">Line</th><th scope="col">Item</th></tr></thead><tbody><tr><td>1041</td><td>1</td><td>Desk</td></tr><tr><td>1041</td><td>2</td><td>Chair</td></tr><tr><td>1042</td><td>1</td><td>Lamp</td></tr></tbody></table><p class="readout" aria-live="polite">2 orders · Order 1041 counts once, even with two items.</p>
+<noscript>Turn on JavaScript to try this example.</noscript>
+</div>
+</div></div>
+<div class="wrap content">
+<div class="story"><section><h2>Find the calculation behind the label</h2>
+<p>I start with a single figure on a Web Intelligence report. I record the prompt values, filters and the reporting date, then trace the figure back to the data provider and its Oracle SQL.</p>
+<p>That still leaves the work the report does after the query runs. I check variables, formulas and filters on each tab. A report can retrieve every order line and then count distinct order IDs in one table.</p></section><section><h2>Rebuild the same calculation in Power BI</h2>
+<p>In the sample above, the sales table contains one row per order line. Both of these DAX measures are valid. The choice depends on the question the report needs to answer.</p><pre tabindex="0"><code>Orders = DISTINCTCOUNT(Sales[OrderID])
+
+Order Lines = COUNTROWS(Sales)</code></pre><p>These examples assume every line has an order ID. With the desk and chair selected, the first measure returns one and the second returns two. Counting both items separately is useful for picking stock. Counting the order once is useful for dispatch.</p></section><section><h2>Check the migration one slice at a time</h2>
+<p>I use the original SQL to build checks that I can repeat in both systems. First I match dates and filters. Then I compare identifiers, subtotals and the overall total. A difference confined to one category gives me a much smaller group of records to investigate.</p><aside>A useful test is an order that spans two categories. It can appear once in each category and still count only once in the overall total. Adding the category counts would overstate the number of orders.</aside></section>
+<p class="ref"><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand">Microsoft Learn · Model relationships in Power BI <span aria-hidden="true">↗</span></a></p></div>
+<nav class="related" aria-label="Related projects"><h2>More Data Projects</h2>
+<a href="/microsoft-fabric-pipelines/">Historical Reporting In Microsoft Fabric <span aria-hidden="true">→</span></a><a href="/sql-data-validation/">SQL Checks For Missing And Duplicate Rows <span aria-hidden="true">→</span></a>
+<a href="/#experience">My BI Experience <span aria-hidden="true">→</span></a>
+</nav>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><a href="/">Aaron Robson</a><button class="privacy-choice" type="button" hidden>Analytics settings</button><a href="#top">Back To Top ↑</a></div></footer>
+</body>
+</html>

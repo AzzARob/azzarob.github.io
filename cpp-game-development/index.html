@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++ Game Physics And Collision Response | Aaron Robson</title>
+<meta name="description" content="Try a head-on collision with two equal masses, change the bounce and explore the physics behind my C++ game development work with NCLGL.">
+<link rel="canonical" href="https://azzarob.github.io/cpp-game-development/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaron Robson">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://azzarob.github.io/cpp-game-development/">
+<meta property="og:title" content="C++ Game Physics And Collision Response | Aaron Robson">
+<meta property="og:description" content="Try a head-on collision with two equal masses, change the bounce and explore the physics behind my C++ game development work with NCLGL.">
+<meta property="og:image" content="https://azzarob.github.io/share/cpp-game-development.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="C++ Game Physics And Collision Response · Aaron Robson">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++ Game Physics And Collision Response | Aaron Robson">
+<meta name="twitter:description" content="Try a head-on collision with two equal masses, change the bounce and explore the physics behind my C++ game development work with NCLGL.">
+<meta name="twitter:image" content="https://azzarob.github.io/share/cpp-game-development.png">
+<meta name="twitter:image:alt" content="C++ Game Physics And Collision Response · Aaron Robson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://azzarob.github.io/#aaron",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "jobTitle": "Business Intelligence Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Newcastle City Council"
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Business intelligence",
+        "Microsoft Fabric",
+        "Power BI",
+        "Oracle SQL",
+        "Game development",
+        "C++"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://azzarob.github.io/#website",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://azzarob.github.io/cpp-game-development/#webpage",
+      "url": "https://azzarob.github.io/cpp-game-development/",
+      "name": "C++ Game Physics And Collision Response | Aaron Robson",
+      "description": "Try a head-on collision with two equal masses, change the bounce and explore the physics behind my C++ game development work with NCLGL.",
+      "inLanguage": "en-GB",
+      "image": "https://azzarob.github.io/share/cpp-game-development.png",
+      "isPartOf": {
+        "@id": "https://azzarob.github.io/#website"
+      },
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      },
+      "breadcrumb": {
+        "@id": "https://azzarob.github.io/cpp-game-development/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://azzarob.github.io/cpp-game-development/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://azzarob.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "C++ Game Physics And Collision Response",
+          "item": "https://azzarob.github.io/cpp-game-development/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/project.css">
+<script defer src="/examples.js"></script>
+<link rel="stylesheet" href="/visits.css"><script src="/visits.js" defer></script>
+</head>
+<body class="game" id="cpp-game-development">
+<header><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="#65958b" d="M0 34 18 4 34 34Z"/><path fill="#a6cfc0" d="M0 34 18 4 15 26Z"/><path fill="#f8d7af" d="M18 4 25 17 18 13 12 14Z"/><path fill="#8c9db3" d="M14 34 33 12 48 34Z"/><path fill="#c0cbe0" d="M14 34 33 12 31 28Z"/></svg>Aaron Robson</a>
+<nav aria-label="Portfolio"><a href="/#games">← Game Projects</a><a href="/Aaron-Robson-CV.pdf" download>Download CV</a></nav>
+</div></header>
+<main>
+<article>
+<div class="intro"><div class="wrap split">
+<div class="heading"><nav class="path" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true"> / </span>Game Development</nav>
+<h1>C++ Game Physics And Collision Response</h1>
+<p>In my Goose Game physics project I extended NCLGL to handle collisions in different ways. This browser demo isolates one decision. How much speed should two objects keep as they separate?</p>
+<ul class="tags"><li>C++</li><li>NCLGL</li><li>Collision response</li></ul>
+</div>
+<div class="panel"><div class="panelTitle"><b>Head-on collision</b><small>Equal masses</small></div>
+<svg viewBox="0 0 400 142" class="scene" role="img" aria-label="An orange ball approaches a stationary purple ball on a level track">
+<path d="M12 110H388" stroke="#64443d" stroke-width="2"/><path d="M24 121H376" stroke="#99604a" stroke-width="5" stroke-dasharray="2 20"/>
+<g id="ball-a" transform="translate(60 86)"><circle r="24" fill="#fc995e"/><circle r="6" cx="-7" cy="-8" fill="#fff4d9"/></g>
+<g id="ball-b" transform="translate(220 86)"><circle r="24" fill="#987baf"/><circle r="6" cx="-7" cy="-8" fill="#fff4d9"/></g>
+</svg>
+<label class="slider">Bounce <input id="bounce" type="range" min="0" max="100" value="60" step="5"><output id="pct" for="bounce">60%</output></label>
+<button class="action" id="run">Run collision</button><p class="readout" aria-live="polite">After impact · Orange 2 m/s · Purple 8 m/s</p>
+<noscript>Turn on JavaScript to try this example.</noscript>
+</div>
+</div></div>
+<div class="wrap content">
+<div class="story"><section><h2>Finding the moment of contact</h2>
+<p>Think of the scene from above, with two balls travelling along a straight line. The orange ball starts at 10 m/s. The purple ball is stationary. They touch when the distance between their centres equals the sum of their radii.</p><p>If I move both objects a full frame before checking for contact, a fast object can slip through another one. In this simple case I can calculate the exact time of impact from the gap and the closing speed.</p></section><section><h2>Choosing the bounce</h2>
+<p>The slider sets the coefficient of restitution, <code>e</code>. At 100% the orange ball stops and the purple one takes its speed. At 0% they move together at 5 m/s. The masses are equal and the track has no friction.</p><p>For these starting conditions, the two speeds after contact reduce to a few lines of C++.</p><pre tabindex="0"><code>constexpr double incoming = 10.0;
+const double e = bouncePercent / 100.0;
+const double orange = incoming * (1.0 - e) / 2.0;
+const double purple = incoming * (1.0 + e) / 2.0;</code></pre><p>At the default 60%, the purple ball pulls away at 6 m/s relative to the orange ball. The two speeds still add to 10 m/s, which is a quick momentum check for equal masses.</p></section><section><h2>Taking it back into a game</h2>
+<p>In a scene with angled impacts, the line between the centres tells me which part of the velocity closes the gap. With smooth balls I can resolve that component and leave the sideways movement alone. Friction and spin would need separate treatment.</p></section>
+<p class="ref"><a href="https://gafferongames.com/post/collision_response_and_coulomb_friction/">Further reading · Collision response and friction <span aria-hidden="true">↗</span></a></p></div>
+<nav class="related" aria-label="Related projects"><h2>More Game Projects</h2>
+<a href="/opengl-rendering/">Rendering A Mesh With OpenGL <span aria-hidden="true">→</span></a><a href="/15-puzzle-simulator/">15-Puzzle Simulator <span aria-hidden="true">→</span></a>
+<a href="/#footage">Watch Gameplay Demos <span aria-hidden="true">→</span></a>
+</nav>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><a href="/">Aaron Robson</a><button class="privacy-choice" type="button" hidden>Analytics settings</button><a href="#top">Back To Top ↑</a></div></footer>
+</body>
+</html>

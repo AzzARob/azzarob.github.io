@@ -1,4 +1,6 @@
-const modal=document.querySelector('dialog'),board=modal.querySelector('.board'),message=modal.querySelector('output')
+(()=>{
+const modal=document.querySelector('dialog'),game=modal||document.querySelector('.panel')
+const board=game.querySelector('.board'),message=game.querySelector('output')
 let cells,moves
 function adjacent(a,b){return Math.abs(a%4-b%4)+Math.abs((a>>2)-(b>>2))===1}
 function render(focus){
@@ -25,6 +27,10 @@ function shuffle(){
  if(cells.every((v,i)=>v===(i+1)%16))return shuffle()
  render()
 }
-document.querySelector('.demo').onclick=()=>{shuffle();modal.showModal()}
+if(modal){
+  document.querySelector('.demo').onclick=()=>{shuffle();modal.showModal()}
+  document.querySelector('#close').onclick=()=>modal.close()
+}else shuffle()
 document.querySelector('#shuffle').onclick=shuffle
-document.querySelector('#close').onclick=()=>modal.close()
+
+})()

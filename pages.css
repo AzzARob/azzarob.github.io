@@ -63,3 +63,10 @@ header{background:var(--paper);border-bottom:1px solid var(--line);backdrop-filt
   #projects .dataList .tile{align-items:stretch}
  }
 }
+
+.project-link{color:inherit;text-decoration:underline;text-decoration-color:#28665760;text-decoration-thickness:1px;text-underline-offset:.17em}
+.gaming .project-link{text-decoration-color:#93432e66}
+.project-link span{color:var(--blue);font-size:.84em;white-space:nowrap}
+.project-link:is(:hover,:focus-visible){text-decoration-color:currentColor;color:var(--blue)}
+.project-link:focus-visible{outline:2px solid;outline-offset:4px}
+footer .row{flex-wrap:wrap}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGL Rendering In C++ From Wireframe To Shaded Mesh | Aaron Robson</title>
+<meta name="description" content="Rotate a low-poly mountain and compare its wireframe with flat shading. See how vertices, triangles and surface normals shape a C++ OpenGL scene.">
+<link rel="canonical" href="https://azzarob.github.io/opengl-rendering/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaron Robson">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://azzarob.github.io/opengl-rendering/">
+<meta property="og:title" content="OpenGL Rendering In C++ From Wireframe To Shaded Mesh | Aaron Robson">
+<meta property="og:description" content="Rotate a low-poly mountain and compare its wireframe with flat shading. See how vertices, triangles and surface normals shape a C++ OpenGL scene.">
+<meta property="og:image" content="https://azzarob.github.io/share/opengl-rendering.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rendering A Mesh With OpenGL · Aaron Robson">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenGL Rendering In C++ From Wireframe To Shaded Mesh | Aaron Robson">
+<meta name="twitter:description" content="Rotate a low-poly mountain and compare its wireframe with flat shading. See how vertices, triangles and surface normals shape a C++ OpenGL scene.">
+<meta name="twitter:image" content="https://azzarob.github.io/share/opengl-rendering.png">
+<meta name="twitter:image:alt" content="Rendering A Mesh With OpenGL · Aaron Robson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://azzarob.github.io/#aaron",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "jobTitle": "Business Intelligence Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Newcastle City Council"
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Business intelligence",
+        "Microsoft Fabric",
+        "Power BI",
+        "Oracle SQL",
+        "Game development",
+        "C++"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://azzarob.github.io/#website",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://azzarob.github.io/opengl-rendering/#webpage",
+      "url": "https://azzarob.github.io/opengl-rendering/",
+      "name": "OpenGL Rendering In C++ From Wireframe To Shaded Mesh | Aaron Robson",
+      "description": "Rotate a low-poly mountain and compare its wireframe with flat shading. See how vertices, triangles and surface normals shape a C++ OpenGL scene.",
+      "inLanguage": "en-GB",
+      "image": "https://azzarob.github.io/share/opengl-rendering.png",
+      "isPartOf": {
+        "@id": "https://azzarob.github.io/#website"
+      },
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      },
+      "breadcrumb": {
+        "@id": "https://azzarob.github.io/opengl-rendering/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://azzarob.github.io/opengl-rendering/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://azzarob.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rendering A Mesh With OpenGL",
+          "item": "https://azzarob.github.io/opengl-rendering/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/project.css">
+<script defer src="/examples.js"></script>
+<link rel="stylesheet" href="/visits.css"><script src="/visits.js" defer></script>
+</head>
+<body class="game" id="opengl-rendering">
+<header><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="#65958b" d="M0 34 18 4 34 34Z"/><path fill="#a6cfc0" d="M0 34 18 4 15 26Z"/><path fill="#f8d7af" d="M18 4 25 17 18 13 12 14Z"/><path fill="#8c9db3" d="M14 34 33 12 48 34Z"/><path fill="#c0cbe0" d="M14 34 33 12 31 28Z"/></svg>Aaron Robson</a>
+<nav aria-label="Portfolio"><a href="/#games">← Game Projects</a><a href="/Aaron-Robson-CV.pdf" download>Download CV</a></nav>
+</div></header>
+<main>
+<article>
+<div class="intro"><div class="wrap split">
+<div class="heading"><nav class="path" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true"> / </span>Game Development</nav>
+<h1>Rendering A Mesh With OpenGL</h1>
+<p>In my C++ graphics coursework I explored how a change in rendering could alter a scene. Try turning this mountain around, then switch views without changing its position.</p>
+<ul class="tags"><li>OpenGL</li><li>C++</li><li>3D graphics</li></ul>
+</div>
+<div class="panel"><div class="panelTitle"><b>Mountain mesh</b><small>Browser demo</small></div><div class="toggle" role="group" aria-label="Rendering mode"><button type="button" aria-pressed="true">Shaded</button><button type="button" aria-pressed="false">Wireframe</button></div>
+<svg id="mesh" class="scene" viewBox="0 0 400 200" role="img" aria-label="A low-poly mountain built from triangles"></svg>
+<label class="slider">Rotation <input type="range" id="angle" min="0" max="360" value="25" step="1"><output id="deg" for="angle">25°</output></label>
+<noscript>Turn on JavaScript to try this example.</noscript>
+</div>
+</div></div>
+<div class="wrap content">
+<div class="story"><section><h2>One model, two views</h2>
+<p>I used a small mountain for this browser illustration. The base and the snow line each have eight points. Two triangles join each pair of matching edges, and eight more connect the snow line to the summit. That gives the mountain 24 triangles.</p>
+<p>Switch to the wireframe to see how the artist’s choice of diagonal divides each face. The browser draws the projected triangles with SVG so you can inspect the mesh without installing the desktop project.</p></section><section><h2>Drawing the edges in desktop OpenGL</h2>
+<p>For an indexed triangle mesh in desktop OpenGL, I can switch the polygon mode before the draw call. Here the vertex array and index buffer are already bound and the shader is active.</p><pre tabindex="0"><code>glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+glDrawElements(GL_TRIANGLES, indexCount,
+               GL_UNSIGNED_INT, nullptr);
+glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);</code></pre><p>Restoring the fill mode matters because the setting also applies to later draws. Wireframe mode reveals the edges. The shader still decides their colour.</p></section><section><h2>Why some faces look darker</h2>
+<p>Two edges of a triangle define its surface normal, a direction perpendicular to the face. Comparing that direction to the light gives each face a brightness. A single normal per triangle gives the mountain its sharp, faceted appearance.</p><aside>Try rotating the shaded mountain by 180°. The light stays fixed, so a slope that faced it at the start now faces away. Switch back to wireframe and the same triangles are still there.</aside></section>
+<p class="ref"><a href="https://docs.gl/gl4/glPolygonMode">OpenGL reference · glPolygonMode <span aria-hidden="true">↗</span></a></p></div>
+<nav class="related" aria-label="Related projects"><h2>More Game Projects</h2>
+<a href="/cpp-game-development/">C++ Game Physics And Collision Response <span aria-hidden="true">→</span></a><a href="/15-puzzle-simulator/">15-Puzzle Simulator <span aria-hidden="true">→</span></a>
+<a href="/#footage">Watch Gameplay Demos <span aria-hidden="true">→</span></a>
+</nav>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><a href="/">Aaron Robson</a><button class="privacy-choice" type="button" hidden>Analytics settings</button><a href="#top">Back To Top ↑</a></div></footer>
+</body>
+</html>

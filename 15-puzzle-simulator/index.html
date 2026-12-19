@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play The 15-Puzzle Online And Explore The C++ Logic | Aaron Robson</title>
+<meta name="description" content="Play a solvable 4 by 4 sliding puzzle in your browser. Explore the move checks, C++ templates and shuffle logic behind the numbered tiles.">
+<link rel="canonical" href="https://azzarob.github.io/15-puzzle-simulator/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaron Robson">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://azzarob.github.io/15-puzzle-simulator/">
+<meta property="og:title" content="Play The 15-Puzzle Online And Explore The C++ Logic | Aaron Robson">
+<meta property="og:description" content="Play a solvable 4 by 4 sliding puzzle in your browser. Explore the move checks, C++ templates and shuffle logic behind the numbered tiles.">
+<meta property="og:image" content="https://azzarob.github.io/share/15-puzzle-simulator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="15-Puzzle Simulator · Aaron Robson">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play The 15-Puzzle Online And Explore The C++ Logic | Aaron Robson">
+<meta name="twitter:description" content="Play a solvable 4 by 4 sliding puzzle in your browser. Explore the move checks, C++ templates and shuffle logic behind the numbered tiles.">
+<meta name="twitter:image" content="https://azzarob.github.io/share/15-puzzle-simulator.png">
+<meta name="twitter:image:alt" content="15-Puzzle Simulator · Aaron Robson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://azzarob.github.io/#aaron",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "jobTitle": "Business Intelligence Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Newcastle City Council"
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Business intelligence",
+        "Microsoft Fabric",
+        "Power BI",
+        "Oracle SQL",
+        "Game development",
+        "C++"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://azzarob.github.io/#website",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://azzarob.github.io/15-puzzle-simulator/#webpage",
+      "url": "https://azzarob.github.io/15-puzzle-simulator/",
+      "name": "Play The 15-Puzzle Online And Explore The C++ Logic | Aaron Robson",
+      "description": "Play a solvable 4 by 4 sliding puzzle in your browser. Explore the move checks, C++ templates and shuffle logic behind the numbered tiles.",
+      "inLanguage": "en-GB",
+      "image": "https://azzarob.github.io/share/15-puzzle-simulator.png",
+      "isPartOf": {
+        "@id": "https://azzarob.github.io/#website"
+      },
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      },
+      "breadcrumb": {
+        "@id": "https://azzarob.github.io/15-puzzle-simulator/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://azzarob.github.io/15-puzzle-simulator/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://azzarob.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "15-Puzzle Simulator",
+          "item": "https://azzarob.github.io/15-puzzle-simulator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/project.css">
+<script defer src="/puzzle.js"></script>
+<link rel="stylesheet" href="/visits.css"><script src="/visits.js" defer></script>
+</head>
+<body class="game" id="15-puzzle-simulator">
+<header><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="#65958b" d="M0 34 18 4 34 34Z"/><path fill="#a6cfc0" d="M0 34 18 4 15 26Z"/><path fill="#f8d7af" d="M18 4 25 17 18 13 12 14Z"/><path fill="#8c9db3" d="M14 34 33 12 48 34Z"/><path fill="#c0cbe0" d="M14 34 33 12 31 28Z"/></svg>Aaron Robson</a>
+<nav aria-label="Portfolio"><a href="/#games">← Game Projects</a><a href="/Aaron-Robson-CV.pdf" download>Download CV</a></nav>
+</div></header>
+<main>
+<article>
+<div class="intro"><div class="wrap split">
+<div class="heading"><nav class="path" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true"> / </span>Game Development</nav>
+<h1>15-Puzzle Simulator</h1>
+<p>Slide the highlighted tiles into the gap. Put the numbers in order from 1 to 15, reading left to right, and leave the bottom right square empty.</p>
+<ul class="tags"><li>C++</li><li>Templates</li><li>Lambda expressions</li></ul>
+</div>
+<div class="panel"><div class="panelTitle"><b>Sliding puzzle</b><small>4 × 4</small></div>
+<div class="board" role="group" aria-label="Sliding tiles"></div>
+<div class="bar"><output aria-live="polite">Moves: 0</output><button id="shuffle" class="action">Shuffle</button></div>
+<noscript>Turn on JavaScript to try this example.</noscript>
+</div>
+</div></div>
+<div class="wrap content">
+<div class="story"><section><h2>The rule behind a legal move</h2>
+<p>I built the original puzzle in C++ to explore templates and lambda expressions. This browser version uses JavaScript and follows the same sliding rules. Use the highlighted buttons with a pointer, or press Tab and Enter to move a tile.</p><p>A tile can only move one square horizontally or vertically. Checking whether two positions differ by one can give a surprising result. Positions 3 and 4 sit next to each other in a zero-based array, but they’re on opposite sides of the board.</p></section><section><h2>Checking the rows and columns in C++</h2>
+<p>Here’s a compact example of the move check. The template parameter sets the board width. The two lambdas turn a position into a row and a column. The positions must already be inside the board.</p><pre tabindex="0"><code>#include &lt;cstdlib&gt;
+
+template&lt;int Width&gt;
+bool adjacent(int tile, int gap) {
+    static_assert(Width &gt; 0);
+    auto row = [](int p) { return p / Width; };
+    auto col = [](int p) { return p % Width; };
+    return std::abs(row(tile) - row(gap))
+         + std::abs(col(tile) - col(gap)) == 1;
+}</code></pre><p>On a four-column board, <code>adjacent&lt;4&gt;(3, 4)</code> returns false. The tile directly below position 3 is at position 7, so <code>adjacent&lt;4&gt;(3, 7)</code> returns true.</p></section><section><h2>Why every shuffle is solvable</h2>
+<p>The browser starts with the completed board and makes 24 legal moves. It avoids undoing the last move immediately. Every step can be reversed, so a route back to the solution always exists. Sometimes a shorter route exists too.</p></section>
+<p class="ref"><a href="/">Return to Aaron’s portfolio <span aria-hidden="true">↗</span></a></p></div>
+<nav class="related" aria-label="Related projects"><h2>More Game Projects</h2>
+<a href="/cpp-game-development/">C++ Game Physics And Collision Response <span aria-hidden="true">→</span></a><a href="/opengl-rendering/">Rendering A Mesh With OpenGL <span aria-hidden="true">→</span></a>
+<a href="/#footage">Watch Gameplay Demos <span aria-hidden="true">→</span></a>
+</nav>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><a href="/">Aaron Robson</a><button class="privacy-choice" type="button" hidden>Analytics settings</button><a href="#top">Back To Top ↑</a></div></footer>
+</body>
+</html>

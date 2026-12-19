@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Fabric Pipelines For Historical Reporting | Aaron Robson</title>
+<meta name="description" content="See how I used Lookup, ForEach and Copy Data in Microsoft Fabric to rebuild past reports. Compare two daily snapshots of a fictional workload.">
+<link rel="canonical" href="https://azzarob.github.io/microsoft-fabric-pipelines/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aaron Robson">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://azzarob.github.io/microsoft-fabric-pipelines/">
+<meta property="og:title" content="Microsoft Fabric Pipelines For Historical Reporting | Aaron Robson">
+<meta property="og:description" content="See how I used Lookup, ForEach and Copy Data in Microsoft Fabric to rebuild past reports. Compare two daily snapshots of a fictional workload.">
+<meta property="og:image" content="https://azzarob.github.io/share/microsoft-fabric-pipelines.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Historical Reporting In Microsoft Fabric · Aaron Robson">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microsoft Fabric Pipelines For Historical Reporting | Aaron Robson">
+<meta name="twitter:description" content="See how I used Lookup, ForEach and Copy Data in Microsoft Fabric to rebuild past reports. Compare two daily snapshots of a fictional workload.">
+<meta name="twitter:image" content="https://azzarob.github.io/share/microsoft-fabric-pipelines.png">
+<meta name="twitter:image:alt" content="Historical Reporting In Microsoft Fabric · Aaron Robson">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://azzarob.github.io/#aaron",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "jobTitle": "Business Intelligence Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Newcastle City Council"
+      },
+      "knowsAbout": [
+        "Data engineering",
+        "Business intelligence",
+        "Microsoft Fabric",
+        "Power BI",
+        "Oracle SQL",
+        "Game development",
+        "C++"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://azzarob.github.io/#website",
+      "name": "Aaron Robson",
+      "url": "https://azzarob.github.io/",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://azzarob.github.io/microsoft-fabric-pipelines/#webpage",
+      "url": "https://azzarob.github.io/microsoft-fabric-pipelines/",
+      "name": "Microsoft Fabric Pipelines For Historical Reporting | Aaron Robson",
+      "description": "See how I used Lookup, ForEach and Copy Data in Microsoft Fabric to rebuild past reports. Compare two daily snapshots of a fictional workload.",
+      "inLanguage": "en-GB",
+      "image": "https://azzarob.github.io/share/microsoft-fabric-pipelines.png",
+      "isPartOf": {
+        "@id": "https://azzarob.github.io/#website"
+      },
+      "author": {
+        "@id": "https://azzarob.github.io/#aaron"
+      },
+      "breadcrumb": {
+        "@id": "https://azzarob.github.io/microsoft-fabric-pipelines/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://azzarob.github.io/microsoft-fabric-pipelines/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://azzarob.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Historical Reporting In Microsoft Fabric",
+          "item": "https://azzarob.github.io/microsoft-fabric-pipelines/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/project.css">
+<script defer src="/examples.js"></script>
+<link rel="stylesheet" href="/visits.css"><script src="/visits.js" defer></script>
+</head>
+<body class="data" id="microsoft-fabric-pipelines">
+<header><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="#65958b" d="M0 34 18 4 34 34Z"/><path fill="#a6cfc0" d="M0 34 18 4 15 26Z"/><path fill="#f8d7af" d="M18 4 25 17 18 13 12 14Z"/><path fill="#8c9db3" d="M14 34 33 12 48 34Z"/><path fill="#c0cbe0" d="M14 34 33 12 31 28Z"/></svg>Aaron Robson</a>
+<nav aria-label="Portfolio"><a href="/#projects">← Data Projects</a><a href="/Aaron-Robson-CV.pdf" download>Download CV</a></nav>
+</div></header>
+<main>
+<article>
+<div class="intro"><div class="wrap split">
+<div class="heading"><nav class="path" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true"> / </span>Data Engineering</nav>
+<h1>Historical Reporting In Microsoft Fabric</h1>
+<p>A request was open on Friday and closed on Monday. If I run Friday’s report again, should the request still count? For a workload report, it should.</p>
+<ul class="tags"><li>Microsoft Fabric</li><li>Data Factory</li><li>ETL</li></ul>
+</div>
+<div class="panel"><div class="panelTitle"><b>Open requests</b><small>Sample data</small></div><div class="toggle" role="group" aria-label="Snapshot date"><button type="button" aria-pressed="true">Friday</button><button type="button" aria-pressed="false">Monday</button></div>
+<div class="metric"><strong id="total">3</strong><span>open at the end of <b id="day">Friday</b></span></div>
+<div class="records" id="requests"><span>R-01</span><span>R-02</span><span>R-03</span></div>
+<p class="readout" aria-live="polite">R-02 is still open. Select Monday to see what changes.</p>
+<noscript>Turn on JavaScript to try this example.</noscript>
+</div>
+</div></div>
+<div class="wrap content">
+<div class="story"><section><h2>Which version of the data do we need?</h2>
+<p>A current workload report answers “What’s open now?” A historical report answers “What was open at the end of that day?” Filtering today’s open requests by their creation date would lose anything that closed since Friday.</p>
+<p>For this example, R-01 and R-03 stay open throughout. R-02 closes on Monday. That leaves two requests on Monday and three on Friday, even when both reports run on Tuesday.</p></section><section><h2>How I built the pipeline</h2>
+<p>I used one pipeline to process a list of reporting dates. Each activity has a separate job.</p>
+<ol><li><strong>Lookup</strong> reads the dates the report needs. A backfill can use a longer list than a regular update.</li>
+<li><strong>ForEach</strong> runs the same steps for each date. I can change the logic once instead of maintaining a query for every week.</li>
+<li><strong>Copy Data</strong> loads the records for that date into a snapshot. Keeping the reporting date alongside each request lets a report select the right version.</li></ol></section><section><h2>Getting the cut-off right</h2>
+<p>For a request with a single open and close time, I can use the start of Saturday as the boundary for Friday. In this SQL example, <code>@cutoff</code> is Saturday at midnight in the reporting time zone.</p><pre tabindex="0"><code>SELECT request_id
+FROM requests
+WHERE opened_at &lt; @cutoff
+  AND (closed_at IS NULL
+       OR closed_at &gt;= @cutoff);</code></pre><p>A request opened exactly at midnight belongs to Saturday. One closed at midnight was still open just before Friday ended. If a request can reopen, each open period needs its own history.</p><aside>Dates alone can’t recover a value that someone overwrote. To reproduce what the team actually saw on Friday, preserve snapshots or a history of the changes as they arrived.</aside></section>
+<p class="ref"><a href="https://learn.microsoft.com/en-us/fabric/data-factory/foreach-activity">Microsoft Learn · ForEach activity in Fabric <span aria-hidden="true">↗</span></a></p></div>
+<nav class="related" aria-label="Related projects"><h2>More Data Projects</h2>
+<a href="/businessobjects-to-power-bi/">SAP BusinessObjects To Power BI <span aria-hidden="true">→</span></a><a href="/sql-data-validation/">SQL Checks For Missing And Duplicate Rows <span aria-hidden="true">→</span></a>
+<a href="/#experience">My BI Experience <span aria-hidden="true">→</span></a>
+</nav>
+</div>
+</article>
+</main>
+<footer><div class="wrap"><a href="/">Aaron Robson</a><button class="privacy-choice" type="button" hidden>Analytics settings</button><a href="#top">Back To Top ↑</a></div></footer>
+</body>
+</html>
